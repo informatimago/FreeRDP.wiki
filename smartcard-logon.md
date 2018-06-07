@@ -21,6 +21,24 @@ If given a substring, then only the smartcard readers whose name contain that su
 
 Several /smartcard options can be given, and then the union of all the selected smartcard readers will be forwarded.
 
+For example with the following readers:
+```
+$ sudo opensc-tool --list-readers
+# Detected readers (pcsc)
+Nr.  Card  Features  Name
+0    No    PIN pad   XIRING Leo v2 (1234123412) 00 00
+1    No    PIN pad   XIRING Leo v2 (4321432133) 01 00
+2    Yes             Neowave Weneo [Weneo SIM Reader] (7A7B7C7D) 02 00
+```
+
+| Command                                | Redirected smartcard readers                                              |
+|----------------------------------------+---------------------------------------------------------------------------|
+| =xfreerdp --smartcard=                 | ALL                                                                       |
+| =xfreerdp --smartcard:foo --smartcard= | ALL                                                                       |
+| =xfreerdp --smartcard:00=              | ALL                                                                       |
+| =xfreerdp --smartcard:Leo=             | =XIRING Leo v2 (1234123412) 00 00= AND =XIRING Leo v2 (4321432133) 01 00= |
+| =xfreerdp --smartcard:12=              | =XIRING Leo v2 (1234123412) 00 00=                                        |
+| =xfreerdp --smartcard:Neo=             | =Neowave Weneo [Weneo SIM Reader] (7A7B7C7D) 02 00=                       |
 
 
 
