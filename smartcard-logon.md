@@ -45,3 +45,10 @@ Nr.  Card  Features  Name
 | `xfreerdp --smartcard:Leo`             | `XIRING Leo v2 (1234123412) 00 00` AND `XIRING Leo v2 (4321432133) 01 00` |
 | `xfreerdp --smartcard:12`              | `XIRING Leo v2 (1234123412) 00 00`                                        |
 | `xfreerdp --smartcard:Neo`             | `Neowave Weneo [Weneo SIM Reader] (7A7B7C7D) 02 00`                       |
+
+
+# Implementation Note
+
+The `/smartcard` options create and update a single RDPDR_SMARTCARD device structure. This structure contains a deviceFilter which is a wLinkedList of the specified substrings.  If no substring is given, then the empty string is put in the linked list, since the empty string is a substring of all strings.  When there's an empty string in the linked list, no other substring are put together, since that would be useless.
+
+The `smartcard_ListReaders[AW]_Call` functions (in smartcard_operation.c) retrieve the list of smartcard readers, and apply the filter before forwarding them to the RDP server.
