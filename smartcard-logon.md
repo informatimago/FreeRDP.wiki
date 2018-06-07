@@ -32,7 +32,7 @@ Nr.  Card  Features  Name
 ```
 
 | Command                                | Redirected smartcard readers                                              |
-|----------------------------------------+---------------------------------------------------------------------------|
+| ---------------------------------------- | ------------------------------------------------------------------------- |
 | =xfreerdp --smartcard=                 | ALL                                                                       |
 | =xfreerdp --smartcard:foo --smartcard= | ALL                                                                       |
 | =xfreerdp --smartcard:00=              | ALL                                                                       |
