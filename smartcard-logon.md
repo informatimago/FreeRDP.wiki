@@ -11,7 +11,16 @@ It works using the redirected smartcard readers, using the /smartcard option.
 We allow the `rdp` parameter to be given, in prevision of future extensions where nla or tls would be given for other Smartcard Logon usage modes (such as Kerberos SSO, etc).
 
 
-The /smartcard option is extended to take an optional argument to filter the smartcard readers that are redirected.  In some use cases, there are several smartcard readers connected to the workstation, some containing tokens and certificates that would be invalid or inconsistent for processing by the remote MS-Windows host (to the point of preventing the connection).  Those smartcard readers shall be excluded from the list forwarded to the RDP server.
+The /smartcard option is extended to take an optional argument to filter the smartcard readers that are redirected.  In some use cases, there are several smartcard readers connected to the workstation, some containing tokens and certificates that would be invalid or inconsistent for processing by the remote MS-Windows host (to the point of preventing the connection).  Those smartcard readers shall be excluded from the list forwarded to the RDP server.| =xfreerdp --smartcard=                 | ALL                                                                       |
+| =xfreerdp --smartcard:foo --smartcard= | ALL                                                                       |
+| =xfreerdp --smartcard:00=              | ALL                                                                       |
+| =xfreerdp --smartcard:Leo=             | =XIRING Leo v2 (1234123412) 00 00= AND =XIRING Leo v2 (4321432133) 01 00= |
+| =xfreerdp --smartcard:12=              | =XIRING Leo v2 (1234123412) 00 00=                                        |
+| =xfreerdp --smartcard:Neo=             | =Neowave Weneo [Weneo SIM Reader] (7A7B7C7D) 02 00=                       |
+
+
+
+
 
 ```
 /smartcard[:substring]
@@ -33,12 +42,9 @@ Nr.  Card  Features  Name
 
 | Command                                | Redirected smartcard readers                                              |
 | ---------------------------------------- | ------------------------------------------------------------------------- |
-| =xfreerdp --smartcard=                 | ALL                                                                       |
-| =xfreerdp --smartcard:foo --smartcard= | ALL                                                                       |
-| =xfreerdp --smartcard:00=              | ALL                                                                       |
-| =xfreerdp --smartcard:Leo=             | =XIRING Leo v2 (1234123412) 00 00= AND =XIRING Leo v2 (4321432133) 01 00= |
-| =xfreerdp --smartcard:12=              | =XIRING Leo v2 (1234123412) 00 00=                                        |
-| =xfreerdp --smartcard:Neo=             | =Neowave Weneo [Weneo SIM Reader] (7A7B7C7D) 02 00=                       |
-
-
-
+| `xfreerdp --smartcard`                 | ALL                                                                       |
+| `xfreerdp --smartcard:foo --smartcard` | ALL                                                                       |
+| `xfreerdp --smartcard:00`              | ALL                                                                       |
+| `xfreerdp --smartcard:Leo`             | `XIRING Leo v2 (1234123412) 00 00` AND `XIRING Leo v2 (4321432133) 01 00` |
+| `xfreerdp --smartcard:12`              | `XIRING Leo v2 (1234123412) 00 00`                                        |
+| `xfreerdp --smartcard:Neo`             | `Neowave Weneo [Weneo SIM Reader] (7A7B7C7D) 02 00`                       |
