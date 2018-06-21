@@ -37,11 +37,11 @@ Nr.  Card  Features  Name
 2    Yes             Neowave Weneo [Weneo SIM Reader] (7A7B7C7D) 02 00
 ```
 
-| Command                                | Redirected smartcard readers                                              |
-| ---------------------------------------- | ------------------------------------------------------------------------- |
-| `xfreerdp /smartcard`                 | ALL                                                                       |
-| `xfreerdp /smartcard:foo /smartcard` | ALL                                                                       |
-| `xfreerdp /smartcard:00`              | ALL                                                                       |
+| Command                               | Redirected smartcard readers                                              |
+| ------------------------------------- | ------------------------------------------------------------------------- |
+| `xfreerdp /smartcard`                 | ALL (no substring selects all)                                            |
+| `xfreerdp /smartcard:foo /smartcard`  | ALL (no substring selects all)                                            |
+| `xfreerdp /smartcard:00`              | ALL (all names contain "00")                                              |
 | `xfreerdp /smartcard:Leo`             | `XIRING Leo v2 (1234123412) 00 00` AND `XIRING Leo v2 (4321432133) 01 00` |
 | `xfreerdp /smartcard:12`              | `XIRING Leo v2 (1234123412) 00 00`                                        |
 | `xfreerdp /smartcard:Neo`             | `Neowave Weneo [Weneo SIM Reader] (7A7B7C7D) 02 00`                       |
