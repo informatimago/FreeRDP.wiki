@@ -5,7 +5,7 @@
 This new option sets the AUTOLOGIN flag to initiate the Smartcard Logon authentication, using only the RDP protocol security.
 This option doesn't implement (yet) logging with Smartcard Logon using other security protocol (NLA, TLS).
 
-It works using the redirected smartcard readers, using the `/smartcar` option.
+It works using the redirected smartcard readers, using the `/smartcard` option.
 
 ```
 /smartcard-logon[:rdp]
