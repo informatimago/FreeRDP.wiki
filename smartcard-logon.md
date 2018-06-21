@@ -40,7 +40,7 @@ Nr.  Card  Features  Name
 | Command                                | Redirected smartcard readers                                              |
 | ---------------------------------------- | ------------------------------------------------------------------------- |
 | `xfreerdp /smartcard`                 | ALL                                                                       |
-| `xfreerdp /smartcard:foo --smartcard` | ALL                                                                       |
+| `xfreerdp /smartcard:foo /smartcard` | ALL                                                                       |
 | `xfreerdp /smartcard:00`              | ALL                                                                       |
 | `xfreerdp /smartcard:Leo`             | `XIRING Leo v2 (1234123412) 00 00` AND `XIRING Leo v2 (4321432133) 01 00` |
 | `xfreerdp /smartcard:12`              | `XIRING Leo v2 (1234123412) 00 00`                                        |
