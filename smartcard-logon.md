@@ -15,9 +15,13 @@ We allow the `rdp` parameter to be given, in prevision of future extensions wher
 
 ## /smartcard
 
-The `/smartcard` option is extended to take an optional argument to filter the smartcard readers that are redirected.  In some use cases, there are several smartcard readers connected to the workstation, some containing tokens and certificates that would be invalid or inconsistent for processing by the remote MS-Windows host (to the point of preventing the connection).  Those smartcard readers shall be excluded from the list forwarded to the RDP server.
+The `/smartcard` option is extended to take an optional argument to filter the smartcard readers that are redirected.  
 
+### Why
 
+In some use cases, there are several smartcard readers connected to the workstation, some containing tokens and certificates that would be invalid or inconsistent for processing by the remote MS-Windows host (to the point of preventing the connection).  Those smartcard readers shall be excluded from the list forwarded to the RDP server.
+
+### How
 
 ```
 /smartcard[:substring]
